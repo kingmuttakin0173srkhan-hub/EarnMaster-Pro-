@@ -23,17 +23,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install dependencies & sync Capacitor
         run: |
-          if [ -f "package-lock.json" ]; then
-            npm ci
-          elif [ -f "package-json" ]; then
+          if [ -f "package.json" ]; then
             npm install
-          fi
-          if [ -f "package.json" ] && grep -q "@capacitor/cli" package.json; then
-            npx cap sync android || true
+            if grep -q "@capacitor/cli" package.json; then
+              npx cap sync android || true
+            fi
           fi
 
       - name: Build Debug APK
